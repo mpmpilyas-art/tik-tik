@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>📘 موقعي التعليمي في مادة الإعلاميات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{--bg:#f5f8fb;--card:#fff;--accent:#0078d7;--muted:#666}
+body{margin:0;font-family:"Cairo",sans-serif;background:var(--bg);color:#333;text-align:center}
+header{background:var(--accent);color:#fff;padding:20px;font-size:24px}
+nav{background:#e1e9f0;padding:10px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+nav a{color:var(--accent);text-decoration:none;font-weight:bold;cursor:pointer}
+nav a:hover{text-decoration:underline}
+section{padding:25px;display:none;text-align:right}
+section.active{display:block}
+footer{background:var(--accent);color:#fff;padding:10px;font-size:14px;margin-top:20px}
+.container{max-width:900px;margin:0 auto;display:grid;gap:14px;grid-template-columns:1fr;text-align:right}
+.card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(15,30,60,0.06)}
+label{display:block;margin-bottom:6px;font-weight:600}
+input[type=text],input[type=number],select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #d7e0ea;font-size:15px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1 1 auto;min-width:140px}
+button{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.result{background:#f3fbff;border:1px solid #d7eefc;padding:10px;border-radius:8px;font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-all}.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>📘 موقعي التعليمي في مادة الإعلاميات</header>
+<nav>
+<a onclick="showSection('home')">🏠 الصفحة الرئيسية</a>
+<a onclick="showSection('convert')">🧮 التحويلات</a>
+<a onclick="showSection('chat')">💬 المحادثة</a>
+<a onclick="showSection('downloads')">📥 التحميلات</a>
+</nav>
+
+<!-- الصفحة الرئيسية -->
+<section id="home" class="active">
+<h2>👋 مرحباً بك!</h2>
+<p>هذا الموقع مشروع تطبيقي في مادة الإعلاميات.<br>يهدف لمراجعة الدروس وتقديم أدوات تعليمية مفيدة.</p>
+</section>
+
+<!-- التحويلات -->
+<section id="convert">
+<h2>🧮 صفحة التحويلات</h2>
+<div class="container">
+<div class="card">
+<label>نوع التحويل:</label>
+<select id="modeSelect">
+<option value="decToBin">عشري → ثنائي</option>
+<option value="binToDec">ثنائي → عشري</option>
+<option value="storage">محول السعة (Bytes ↔ KB/MB/GB)</option>
+</select>
+<div id="decBinArea" style="margin-top:12px;">
+<label id="inputLabel">أدخل رقمًا عشريًا:</label>
+<input id="mainInput" type="text" placeholder="مثال: 123 أو 101101" />
+<div class="row">
+<label><input id="showSteps" type="checkbox" /> عرض الخطوات</label>
+<button id="convertBtn">تحويل</button>
+</div>
+</div>
+<div id="storageArea" style="display:none; margin-top:12px;">
+<label>أدخل قيمة:</label>
+<input id="storageInput" type="text" placeholder="مثال: 1024 أو 1.5" />
+<div class="row">
+<div>
+<label>من:</label>
+<select id="fromUnit">
+<option value="B">B</option>
+<option value="KB">KB</option>
+<option value="MB">MB</option>
+<option value="GB">GB</option>
+</select>
+</div>
+<div>
+<label>إلى:</label>
+<select id="toUnit">
+<option value="B">B</option>
+<option value="KB">KB</option>
+<option value="MB">MB</option>
+<option value="GB">GB</option>
+</select>
+</div>
+</div>
+<div class="row">
+<label>النظام:</label>
+<select id="storageMode">
+<option value="decimal">1000</option>
+<option value="binary">1024</option>
+</select>
+<button id="convertStorageBtn">تحويل السعة</button>
+</div>
+</div>
+<hr>
+<label>النتيجة:</label>
+<div id="resultBox" class="result">النتيجة ستظهر هنا</div>
+</div>
+</div>
+</section>
+
+<!-- المحادثة -->
+<section id="chat">
+<h2>💬 صفحة المحادثة</h2>
+<div class="container">
+<div class="card">
+<input id="chatName" type="text" placeholder="اكتب اسمك (إجباري)" />
+<input id="chatEmail" type="email" placeholder="بريد إلكتروني (اختياري)" />
+<div id="messages" style="height:200px;overflow-y:auto;border:1px solid #dce3eb;padding:10px;border-radius:8px;text-align:left;background:#fafcff;margin-top:10px;"></div>
+<div class="row" style="margin-top:8px;">
+<input id="chatInput" type="text" placeholder="اكتب رسالتك..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #ccc;" />
+<button onclick="sendMessage()">إرسال</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- التحميلات -->
+<section id="downloads">
+<h2>📥 صفحة التحميلات</h2>
+<div class="container">
+<div class="card">
+<h3>ملخص دروس الإعلاميات - السنة الأولى</h3>
+<ul style="text-align:right;">
+  <li><a href="pdfs/1_Composants_Ordinateur.pdf" download>📄 Les Composants de l’Ordinateur</a></li>
+  <li><a href="pdfs/2_Types_Memoires.pdf" download>📄 Mémoire Vive et Stockage</a></li>
+  <li><a href="pdfs/3_Unites_Stockage.pdf" download>📄 التحويلات بين الأنظمة العددية ووحدات التخزين</a></li>
+  <li><a href="pdfs/4_Systeme_binaire.pdf" download>📄 Système Binaire</a></li>
+  <li><a href="pdfs/5_Systemes_Exploitation.pdf" download>📄 Systèmes d’exploitation</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer>إعداد الطالب: إلياس — السنة الأولى ثانوي</footer>
+
+<!-- المساعد الصناعي -->
+<button id="assistantBtn" style="position:fixed;bottom:20px;right:20px;background:#0078d7;color:#fff;border:none;padding:12px 16px;border-radius:50%;font-size:20px;cursor:pointer;z-index:999;">💬</button>
+<div id="assistantWindow" style="position:fixed;bottom:80px;right:20px;width:280px;background:#fff;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.2);padding:15px;display:none;z-index:999;">
+  <h3 style="margin-top:0;font-size:18px;color:#0078d7;">الدكّا الصناعي</h3>
+  <p style="font-size:14px;color:#444;">أدخل سؤالك وسأجيب 👇</p>
+  <input type="text" id="assistantInput" placeholder="مثال: CPU" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:6px;margin-bottom:8px;" />
+  <button onclick="assistantReply()" style="width:100%;background:#0078d7;color:#fff;border:none;padding:8px;border-radius:6px;cursor:pointer;margin-bottom:6px;">إظهار الشرح</button>
+  <div id="assistantResponse" style="font-size:14px;color:#333;min-height:40px;"></div>
+</div>
+
+<script>
+// تنقل بين الأقسام
+function showSection(id){
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  const section = document.getElementById(id);
+  if(section){ section.classList.add('active'); }
+}
+
+// التحويلات
+const modeSelect=document.getElementById('modeSelect');
+const decBinArea=document.getElementById('decBinArea');
+const storageArea=document.getElementById('storageArea');
+const inputLabel=document.getElementById('inputLabel');
+const mainInput=document.getElementById('mainInput');
+const convertBtn=document.getElementById('convertBtn');
+const resultBox=document.getElementById('resultBox');
+const storageInput=document.getElementById('storageInput');
+const fromUnit=document.getElementById('fromUnit');
+const toUnit=document.getElementById('toUnit');
+const storageMode=document.getElementById('storageMode');
+const convertStorageBtn=document.getElementById('convertStorageBtn');
+
+modeSelect.addEventListener('change',()=>{
+  if(modeSelect.value==='storage'){ storageArea.style.display=''; decBinArea.style.display='none'; }
+  else { storageArea.style.display='none'; decBinArea.style.display=''; inputLabel.textContent=(modeSelect.value==='decToBin')?'أدخل رقمًا عشريًا:':'أدخل رقمًا ثنائيًا:'; }
+  resultBox.textContent='النتيجة ستظهر هنا';
+});
+
+function binaryToDecimal(bin){return parseInt(bin,2).toString();}
+function decimalToBinary(dec){return Number(dec).toString(2);}
+convertBtn.addEventListener('click',()=>{
+  const val = mainInput.value.trim();
+  if(modeSelect.value==='decToBin'){ resultBox.textContent=decimalToBinary(val); }
+  else if(modeSelect.value==='binToDec'){ resultBox.textContent=binaryToDecimal(val); }
+});
+convertStorageBtn.addEventListener('click',()=>{
+  const value=parseFloat(storageInput.value);
+  const base=(storageMode.value==='binary')?1024:1000;
+  const units=['B','KB','MB','GB'];
+  const from=units.indexOf(fromUnit.value);
+  const to=units.indexOf(toUnit.value);
+  const result=value*Math.pow(base,from-to);
+  resultBox.textContent=`${result} ${toUnit.value} (نظام: ${base})`;
+});
+
+// Chat داخل الموقع
+function sendMessage(){
+  const name=document.getElementById('chatName').value.trim();
+  const msg=document.getElementById('chatInput').value.trim();
+  const box=document.getElementById('messages');
+  if(!name || !msg) return alert('الرجاء كتابة اسمك ورسالتك أولاً!');
+  const message={name,msg,time:new Date().toLocaleTimeString()};
+  const all=JSON.parse(localStorage.getItem('chatMessages')||'[]');
+  all.push(message);
+  localStorage.setItem('chatMessages',JSON.stringify(all));
+  renderMessages();
+  document.getElementById('chatInput').value='';
+}
+function renderMessages(){
+  const box=document.getElementById('messages');
+  const all=JSON.parse(localStorage.getItem('chatMessages')||'[]');
+  box.innerHTML='';
+  all.forEach(m=>{
+    const div=document.createElement('div');
+    div.className='message';
+    div.innerHTML=`<div class='sender'>${m.name} (${m.time})</div><div>${m.msg}</div>`;
+    box.appendChild(div);
+  });
+  box.scrollTop=box.scrollHeight;
+}
+renderMessages();
+
+// المساعد الصناعي
+const assistantBtn = document.getElementById("assistantBtn");
+const assistantWindow = document.getElementById("assistantWindow");
+assistantBtn.onclick = () => { assistantWindow.style.display = assistantWindow.style.display==="none"?"block":"none"; }
+
+async function assistantReply(){
+  const question = document.getElementById("assistantInput").value.trim();
+  const responseBox = document.getElementById("assistantResponse");
+  if(!question){ responseBox.innerHTML="⚠️ الرجاء إدخال السؤال"; return; }
+  try{
+    const res = await fetch("http://localhost:3000/ask",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ question })
+    });
+    const data = await res.json();
+    responseBox.innerHTML = data.answer || "❌ لم يتم الحصول على رد";
+  } catch(err){
+    responseBox.innerHTML = "❌ خطأ في الاتصال بالسيرفر";
+  }
+}
+</script>
+</body>
+</html>
+
